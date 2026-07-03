@@ -177,11 +177,15 @@ UrlShortner/
 This project is licensed under the terms of the MIT License.
 
 ## Contact
-* **Maintainer Name:** Mangaraju pavan Teja
+* **Maintainer Name:** Mangaraju Pavan Teja
 * **Role:** MLink Project
 * **Email:** pavantejamangaraju@gmail.com
 * **Project Repository:** https://github.com/Pavanteja-26/mlink
 
 ---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/Pavanteja-26">Michael</a>
+</p>
 
 We invite contributions, questions, and constructive feedback to help make this project better!
