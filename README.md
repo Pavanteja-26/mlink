@@ -185,7 +185,7 @@ This project is licensed under the terms of the MIT License.
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/Pavanteja-26">Michael</a>
+  Made with ❤️ by <a href="https://www.linkedin.com/in/pavan-teja-mangaraju">Michael</a>
 </p>
 
 We invite contributions, questions, and constructive feedback to help make this project better!
