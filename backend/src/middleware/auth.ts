@@ -30,7 +30,7 @@ function decodeToken(req: Request): any | null {
     const decoded = jwt.verify(token, JWT_SECRET) as any;
     return decoded;
   } catch (err) {
-    console.error("[Auth Error]", err.message);
+    console.error("[Auth Error]", err instanceof Error ? err.message : err);
     return null;
   }
 }
