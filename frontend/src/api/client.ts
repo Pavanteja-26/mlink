@@ -31,11 +31,21 @@ apiClient.interceptors.request.use(async (config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
-      error.response?.data?.error ??
-      error.response?.data?.message ??
-      error.message ??
-      "An unexpected error occurred.";
+    let message = "An unexpected error occurred.";
+    if (error.response?.data) {
+      const data = error.response.data;
+      if (typeof data.error === "string") {
+        message = data.error;
+      } else if (data.error?.message) {
+        message = String(data.error.message);
+      } else if (typeof data.message === "string") {
+        message = data.message;
+      }
+    }
+    if (message === "An unexpected error occurred." && error.message) {
+      message = error.message;
+    }
+
     const enhanced = new Error(message) as Error & {
       status: number;
       details?: unknown[];
