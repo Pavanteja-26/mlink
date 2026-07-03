@@ -38,9 +38,20 @@ export default function App() {
             </Suspense>
 
             {/* Footer */}
-            <footer className="border-t border-white/5 py-8 text-center">
+            <footer className="border-t border-white/5 py-8 text-center space-y-2">
               <p className="text-xs text-slate-600">
                 Built with ❤️ using React · Express · PostgreSQL · Prisma
+              </p>
+              <p className="text-xs text-slate-700">
+                Made with ❤️ by{" "}
+                <a
+                  href="https://www.linkedin.com/in/pavan-teja-mangaraju"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-500 hover:text-brand-400 transition-colors duration-200 font-medium"
+                >
+                  Michael
+                </a>
               </p>
             </footer>
           </div>
