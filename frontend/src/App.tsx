@@ -38,11 +38,8 @@ export default function App() {
             </Suspense>
 
             {/* Footer */}
-            <footer className="border-t border-white/5 py-8 text-center space-y-2">
+            <footer className="border-t border-white/5 py-8 text-center">
               <p className="text-xs text-slate-600">
-                Built with ❤️ using React · Express · PostgreSQL · Prisma
-              </p>
-              <p className="text-xs text-slate-700">
                 Made with ❤️ by{" "}
                 <a
                   href="https://www.linkedin.com/in/pavan-teja-mangaraju"
