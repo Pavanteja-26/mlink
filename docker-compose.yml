@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  # ─────────────────────────────────────────────────
+  # PostgreSQL — the only thing that needs Docker
+  # ─────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: urlshortner
+      POSTGRES_PASSWORD: urlshortner_pass
+      POSTGRES_DB: urlshortner
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U urlshortner"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

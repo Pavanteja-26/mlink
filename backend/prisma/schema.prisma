@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Stores every shortened URL entry
+model Url {
+  id          String    @id @default(cuid())
+  /// The random or custom short code (e.g. "aB3xYz")
+  code        String    @unique
+  /// The original long URL the code redirects to
+  longUrl     String
+  /// Optional human-friendly alias chosen by the user
+  customAlias String?   @unique
+  /// When this record was created
+  createdAt   DateTime  @default(now())
+  /// Optional expiry — null means it never expires
+  expiresAt   DateTime?
+  /// The user ID linked to this URL (from Supabase Auth)
+  userId      String?
+
+  clicks Click[]
+
+  @@index([longUrl])
+  @@index([userId])
+  @@map("urls")
+}
+
+/// Records every click/visit on a short link
+model Click {
+  id        String   @id @default(cuid())
+  /// The short code that was visited
+  urlCode   String
+  url       Url      @relation(fields: [urlCode], references: [code], onDelete: Cascade)
+  /// When the click happened
+  timestamp DateTime @default(now())
+  /// HTTP Referer header value
+  referrer  String?
+  /// Raw User-Agent string
+  userAgent String?
+  /// Visitor IP address (anonymised — last octet zeroed)
+  ip        String?
+  /// Parsed browser name (e.g. "Chrome")
+  browser   String?
+  /// Parsed device type (e.g. "mobile", "desktop")
+  device    String?
+  /// Parsed OS name (e.g. "Windows")
+  os        String?
+
+  @@index([urlCode])
+  @@map("clicks")
+}
