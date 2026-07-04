@@ -25,7 +25,22 @@ app.use(
 
 app.use(
   cors({
-    origin: [FRONTEND_URL, "http://localhost:5173"],
+    origin: (origin, callback) => {
+      // Allow requests with no origin (e.g., curl, mobile apps)
+      if (!origin) return callback(null, true);
+      const allowed = [
+        FRONTEND_URL,
+        "http://localhost:5173",
+        "http://localhost:3000",
+      ];
+      // Also allow any vercel.app preview deployment
+      const isVercel = /^https:\/\/[\w-]+\.vercel\.app$/.test(origin);
+      if (allowed.includes(origin) || isVercel) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS: origin ${origin} not allowed`));
+      }
+    },
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
