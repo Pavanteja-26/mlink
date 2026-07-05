@@ -77,14 +77,13 @@ export default function ResultCard({ result, onDismiss }: ResultCardProps) {
               Your short link
             </p>
             <div className="flex items-center gap-3">
-              <a
-                href={result.shortUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 text-lg font-bold text-brand-400 hover:text-brand-300 transition-colors truncate"
+              <button
+                onClick={copyToClipboard}
+                title="Click to copy"
+                className="flex-1 text-left text-lg font-bold text-brand-400 hover:text-brand-300 transition-colors truncate cursor-pointer"
               >
                 {result.shortUrl}
-              </a>
+              </button>
               <button
                 id="copy-btn"
                 onClick={copyToClipboard}
