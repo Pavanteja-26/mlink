@@ -24,6 +24,7 @@ export default function Navbar() {
           <nav className="flex items-center gap-1">
             <Link
               to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
             >
               Home
