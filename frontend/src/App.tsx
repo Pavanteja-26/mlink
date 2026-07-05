@@ -7,8 +7,6 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { PageSpinner } from "./components/LoadingSpinner";
 import HomePage from "./pages/HomePage";
 import StatsPage from "./components/StatsPage";
-import AuthPage from "./pages/AuthPage";
-import DashboardPage from "./pages/DashboardPage";
 
 // React Query client — reasonable defaults for a small app
 const queryClient = new QueryClient({
@@ -31,8 +29,6 @@ export default function App() {
             <Suspense fallback={<PageSpinner />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/login" element={<AuthPage />} />
-                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/stats/:code" element={<StatsPage />} />
               </Routes>
             </Suspense>
