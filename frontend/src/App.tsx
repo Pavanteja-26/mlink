@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Globe } from "lucide-react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "react-hot-toast";
@@ -37,6 +37,15 @@ export default function App() {
             {/* Footer */}
             <footer className="border-t border-white/5 py-8 text-center flex flex-col items-center justify-center gap-4 mt-8">
               <div className="flex items-center gap-5">
+                <a 
+                  href="https://pavantejamangaraju.vercel.app/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-slate-500 hover:text-brand-400 transition-colors"
+                  aria-label="Personal Portfolio"
+                >
+                  <Globe className="w-5 h-5" />
+                </a>
                 <a 
                   href="https://github.com/Pavanteja-26/mlink" 
                   target="_blank" 
